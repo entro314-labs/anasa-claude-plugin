@@ -1,8 +1,8 @@
 {
   "name": "anasa",
   "displayName": "Anasa",
-  "version": "1.0.0",
-  "description": "Work with your Anasa vault from a conversation with Claude: search and read your notes, find backlinks and tags, add tasks, revise the note open in Anasa once you approve the edit there, and send a note to your Anasa inbox. The vault tools run on your computer through the server that ships with the Anasa desktop app.",
+  "version": "1.1.0",
+  "description": "Work with your Anasa vault from a conversation with Claude: search and read your notes, find backlinks and tags, list and add tasks, and send a note to your Anasa inbox. With Anasa open, Claude can also revise, create, move and delete notes and complete, change and delete tasks, each once you approve it in Anasa. The vault tools run on your computer through the server that ships with the Anasa desktop app.",
   "author": { "name": "Entro314 Labs", "url": "https://anasa.md" },
   "homepage": "https://anasa.md/integrations/claude",
   "repository": "https://github.com/entro314-labs/anasa-claude-plugin",

@@ -8,13 +8,17 @@ description: Turn action items into tasks in someone's Anasa vault. Use when the
 `create_task` and `schedule_task` belong to the `anasa-vault` server. Each call adds one new
 task to the vault open in Anasa and returns its id.
 
-## What you cannot do afterwards
+## These two tools do not ask first
 
-There is no tool here that lists, changes, completes or deletes a task. So:
+Unlike every other tool that changes the vault, `create_task` and `schedule_task` add the task
+at once, with no approval prompt in Anasa. So:
 
-- You cannot check whether a task already exists. Ask if you suspect a duplicate.
-- You cannot take a task back. The person removes it in Anasa.
 - A repeated call makes a second task. Never re-send a call that already returned an id.
+- Check for a duplicate before you add: `list_tasks` with a word or two from the task shows
+  whether it is already there. Without `list_tasks` (Anasa 1.3.0 or earlier), ask if you
+  suspect one.
+- Taking a task back means `delete_task`, which needs Anasa open and the person's approval; see
+  the `manage-tasks` skill. Without it, the person removes the task in Anasa.
 
 For that reason, agree the list first whenever there is more than one item: show the tasks you
 are about to create, with their dates, and create them after the person says yes. A single task
@@ -50,7 +54,8 @@ in `YYYY-MM-DD` form. Work out "Friday" or "next week" from today's date, and sa
 used. Set a date only when the person or the source named one; do not invent deadlines.
 
 Use `project` only with a project name the person used or one that appears in their notes.
-Priority and tags cannot be set from here.
+Neither tool sets a priority or tags. For a priority, follow the new task with `update_task`
+(see `manage-tasks`); tags cannot be set from here.
 
 ## The limit
 

@@ -1,15 +1,19 @@
 ---
 name: capture-to-anasa
-description: Send something from the conversation to someone's Anasa inbox as a note. Use when they ask to save, keep, capture or send a summary, a list, a draft, a decision or an answer to Anasa or to their notes, ask what is waiting in their Anasa inbox, or ask about their Anasa Cloud plan or storage.
+description: Send something from the conversation to someone's Anasa inbox as a note. Use when they ask to save, keep, capture or send a summary, a list, a draft, a decision or an answer to Anasa or to their notes, ask what is waiting in their Anasa inbox, want a note you sent to the inbox taken back, or ask about their Anasa Cloud plan or storage.
 ---
 
 # Capturing to Anasa
 
-`capture_note`, `list_inbox` and `get_plan_status` belong to the hosted `anasa` connector, signed
-in with the person's Anasa account. They work in every Claude surface, including chat.
+`capture_note`, `list_inbox`, `delete_capture` and `get_plan_status` belong to the hosted `anasa`
+connector, signed in with the person's Anasa account. They work in every Claude surface,
+including chat.
 
 The connector sends notes one way. It cannot read, search, change or delete the notes in the
-vault, and it cannot put a note anywhere other than the inbox.
+vault, and it cannot put a note anywhere other than the inbox. When you also have the
+`anasa-vault` server's `create_note` and Anasa is open, the `organize-notes` skill puts a note
+straight into the vault, in the folder the person names; use the inbox when that is not
+available or when they ask for the inbox.
 
 ## Sending a note
 
@@ -39,7 +43,7 @@ the text.
 ### Send once
 
 Every call creates a new note; sending the same thing twice makes two notes. There is no tool to
-change or remove a capture after it is sent. So:
+change a capture after it is sent, and taking one back works only until Anasa imports it. So:
 
 - Do not call `capture_note` again because you are unsure the first call worked. Check with
   `list_inbox`.
@@ -47,6 +51,24 @@ change or remove a capture after it is sent. So:
   no extra round.
 
 Afterwards say in one line what was sent and under what title.
+
+## Taking a note back
+
+`delete_capture` removes a note you sent while it is still waiting in the inbox. It takes
+`captureId`: the id `capture_note` returned, or one from `list_inbox`.
+
+- Use it only when the person asks to take a note back: it was sent by mistake, sent twice, or
+  sent with the wrong content. It cannot be undone, so name the note by its title and confirm
+  it is the one they mean unless they just pointed at it.
+- It removes only captures sent from Claude (`source` reads `claude-connector` in
+  `list_inbox`). A capture from another source, such as the MindDump mobile app, is refused;
+  say so and leave it.
+- "No capture with that id is waiting in the inbox" means Anasa has most likely imported it
+  already. The note is then in the vault, which the connector cannot reach. If you have the
+  `anasa-vault` tools, the `organize-notes` skill can delete it there with the person's
+  approval; otherwise they delete it in Anasa.
+- To correct a note that is still waiting, remove it and send the corrected one. Do it in that
+  order, and say what you did.
 
 ## When a capture fails
 

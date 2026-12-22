@@ -83,3 +83,6 @@ Do not claim a change that was declined or timed out.
 before you send the edit, since it is not the one in front of them.
 
 A note the person has hidden from AI cannot be read or edited from here.
+
+`edit_note` changes text inside a note. To create a note, or to move, rename or delete one, see
+the `organize-notes` skill.
